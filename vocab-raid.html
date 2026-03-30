@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOCAB RAID — Unit 7</title>
+  <link rel="stylesheet" href="vocab-raid.css">
+</head>
+<body>
+
+<!-- FEEDBACK FLASH -->
+<div class="feedback-flash" id="feedbackFlash"></div>
+
+<!-- MODAL (word info) -->
+<div class="modal-backdrop" id="wordModal">
+  <div class="modal-box">
+    <h2 id="modal-word"></h2>
+    <div class="phonetic" id="modal-phonetic"></div>
+    <p id="modal-body" style="margin-top:14px;"></p>
+    <button class="btn-ghost close-btn" onclick="closeModal()">✕ CLOSE</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN 1 — TITLE
+     ═══════════════════════════════════════════════ -->
+<div id="screen-title" class="screen active">
+  <div class="game-logo">
+    <div class="unit-tag">Grade 10 · Unit 7 · Concept Nouns</div>
+    <h1>VOCAB<br>RAID</h1>
+    <div class="subtitle">MASTER THE WORDS. DOMINATE THE FIELD.</div>
+  </div>
+
+  <div class="name-box">
+    <label>SOLDIER CALLSIGN</label>
+    <input type="text" id="playerName" placeholder="Enter your name..." maxlength="24" autocomplete="off" />
+  </div>
+
+  <div style="text-align:center;">
+    <div style="font-size:13px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:14px;">
+      Select Mode
+    </div>
+    <div class="mode-grid" id="modeGrid">
+      <!-- filled by JS -->
+    </div>
+  </div>
+
+  <button class="btn-primary" id="startBtn" onclick="startGame()">▶ DEPLOY</button>
+
+  <div class="divider"></div>
+
+  <div style="text-align:center">
+    <div style="font-size:13px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:14px;">
+      Vocabulary Index — tap to review
+    </div>
+    <div class="word-index" id="wordIndex"></div>
+  </div>
+
+  <div style="height:40px"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN 2 — GAME
+     ═══════════════════════════════════════════════ -->
+<div id="screen-game" class="screen">
+  <div class="hud">
+    <div>
+      <div class="hud-player" id="hudPlayer">PLAYER</div>
+    </div>
+    <div>
+      <div class="hud-score-label">SCORE</div>
+      <div class="hud-score" id="hudScore">0</div>
+    </div>
+    <div>
+      <div class="hud-score-label">COMBO</div>
+      <div class="hud-combo" id="hudCombo">x1</div>
+    </div>
+    <div class="hp-bar-wrap">
+      <div class="hp-bar-label">HP ❤️ <span id="hudHp"></span></div>
+      <div class="hp-bar-track">
+        <div class="hp-bar-fill" id="hpBarFill" style="width:100%"></div>
+      </div>
+    </div>
+    <div class="hud-timer" id="hudTimer"></div>
+  </div>
+  <div class="progress-strip">
+    <div class="progress-fill" id="progressFill" style="width:0%"></div>
+  </div>
+
+  <div class="arena" id="arena">
+    <div class="question-card" id="questionCard">
+      <div class="q-number" id="qNumber"></div>
+      <div class="q-text" id="qText"></div>
+    </div>
+    <div class="choices" id="choices"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN 3 — RESULTS
+     ═══════════════════════════════════════════════ -->
+<div id="screen-results" class="screen">
+  <div class="results-title" id="resultsTitle">MISSION COMPLETE</div>
+  <div class="rank-badge" id="rankBadge"></div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-val" id="resScore">0</div>
+      <div class="stat-label">TOTAL SCORE</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="resCorrect">0</div>
+      <div class="stat-label">CORRECT</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="resAccuracy">0%</div>
+      <div class="stat-label">ACCURACY</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="resBestCombo">x1</div>
+      <div class="stat-label">BEST COMBO</div>
+    </div>
+  </div>
+
+  <div class="review-list" id="reviewList"></div>
+
+  <div class="result-btns">
+    <button class="btn-primary" onclick="playAgain()">↺ PLAY AGAIN</button>
+    <button class="btn-ghost" onclick="exportSession()">⬇ EXPORT DATA</button>
+    <button class="btn-ghost" onclick="showTitle()">⌂ MENU</button>
+  </div>
+
+  <div style="font-size:12px;color:var(--muted);letter-spacing:1px;text-align:center;max-width:400px">
+    Session data auto-saved. Use Export to get JSON for tracking/analysis.
+  </div>
+</div>
+
+<!-- MUSIC WIDGET -->
+<div class="music-widget" id="musicWidget">
+  <button class="music-toggle" id="musicToggle" title="Toggle music">
+    <span id="musicIcon">♪</span>
+  </button>
+  <div class="music-volume">
+    <span class="vol-icon" id="volIcon">🔊</span>
+    <input type="range" id="volSlider" min="0" max="100" value="30" class="vol-slider">
+  </div>
+</div>
+
+<script src="vocab-raid.js"></script>
+</body>
+</html>
